@@ -57,10 +57,13 @@ Response JSON
 ![create room response 2](https://github.com/RawSwat/Documentation/blob/main/create_room_response_2.png)
 
 
-**1.1.c. Create Token**
+**1.1.c. Create Token**  
 Any user who wishes to join an RTC session hosted on EnableX platform must request a token specifying his/her role as either a moderator or a participant. The token is designed to expire if the user fails to join the session within 120 minutes of token creation however a token may be created 15 minutes ahead of the scheduled start time for scheduled meeting rooms.  
 * **API Route:** https://api.enablex.io/v1/rooms/{room-id}/tokens
 * **HTTP Request:** POST  
 
 **Request Example**  
+
+![create token request](https://github.com/RawSwat/Documentation/blob/main/create%20token%20request%20.png)
+For more details on the Request JSON body payload(key/value pairs) [refer here](https://developer.enablex.io/video-api-v1-6/server-api/rooms-route/#create-token)
 
