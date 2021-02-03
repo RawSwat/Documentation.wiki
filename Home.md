@@ -23,8 +23,25 @@ Client APIs are called from the Android SDK that runs in the Android application
 You may now refer to the following detailed steps on how to program your Android application using the above two APIs namely Server RESTful APIs and Client APIs.
 
 ### 1.1.  Program application server using EnableX server APIs
-**1.1.a API Authentication**  
+Before we proceed to the steps required to program the application server, please note the following API host URL which would be required to call Server REST APIs in each of the steps mentioned below.
+Sever API Host: https://api.enablex.io/video/
+Version Base URL: https://api.enablex.io/video/v1/
+(The version base URL comprises of server API host URL and version number where the version number// is liable to change after every major version release.)
+Rooms Route URL: https://api.enablex.io/video/v1/rooms
+
+**1.1.a. API Authentication**  
 * Login to EnableX portal.
 * Navigate to {Main Menu} Projects / Create New Project.
 * After creating project, you shall now receive access credentials via email namely Application ID (APP_ID) and Application key (APP_KEY)
 * Each API call is validated via an authentication header which uses Application ID/APP_ID as username and Application Key/APP_KEY as password.
+
+  ![authentication diagram](https://github.com/RawSwat/Documentation/blob/main/authentication.png)
+
+In the above example XXXXXX is a base64 encoded string of APP_ID:APP_KEY. 
+
+**1.1.b. Create Room**  
+The create room request creates a database entry with a room-id on EnableX platform which is required to carry out CRUD (create,read,update,delete) operations on the room.
+*** API Route:  ** https://api.enablex.io/video/v1/rooms
+*** HTTP Request:** POST
+You may refer to the sample request below
+
