@@ -29,7 +29,7 @@ Before we proceed to the steps required to program the application server, pleas
 (The version base URL comprises of server API host URL and version number where the version number// is liable to change after every major version release.)  
 **Rooms Route URL:** https://api.enablex.io/video/v1/rooms
 
-**1.1.a. API Authentication**  
+**1.1.1. API Authentication**  
 * Login to EnableX portal.
 * Navigate to {Main Menu} Projects / Create New Project.
 * After creating project, you shall now receive access credentials via email namely Application ID (APP_ID) and Application key (APP_KEY)
@@ -39,8 +39,8 @@ Before we proceed to the steps required to program the application server, pleas
 
 In the above example XXXXXX is a base64 encoded string of APP_ID:APP_KEY. 
 
-**1.1.b. Create Room**  
-The create room request creates a database entry with a room-id on EnableX platform which is required to carry out CRUD (create,read,update,delete) operations on the room.  
+**1.1.2. Create Room**  
+The create room request creates a database entry with a room-id on EnableX platform which is required to carry out CRUD (create, remove, update, and delete) operations on the room.  
 * **API Route:** https://api.enablex.io/video/v1/rooms  
 * **HTTP Request:** POST
 
@@ -58,7 +58,7 @@ For more details on the Request JSON body payload(key/value pairs) [refer here](
 ![create room response 2](https://github.com/RawSwat/Documentation/blob/main/create_room_response_2.png)
 
 
-**1.1.c. Create Token**  
+**1.1.3. Create Token**  
 Any user who wishes to join an RTC session hosted on EnableX platform must request a token specifying his/her role as either a moderator or a participant. The token is designed to expire if the user fails to join the session within 120 minutes of token creation however a token may be created 15 minutes ahead of the scheduled start time for scheduled meeting rooms.  
 * **API Route:** https://api.enablex.io/v1/rooms/{room-id}/tokens
 * **HTTP Request:** POST  
@@ -71,5 +71,29 @@ For more details on the Request JSON body payload(key/value pairs) [refer here](
 
 **Response JSON**  
 
- 
+![create token response image](https://github.com/RawSwat/Documentation/blob/main/create%20token%20response%20(1).png)  
+
+> You may also utilize a number of other RESTful server APIs to be able to perform CRUD operations on the rooms, access call detail reports (CDR), or gain access to archived data by [referring here](https://developer.enablex.io/video-api-v1-6/server-api/).   
+
+### 1.2. Sample Application Server Program  
+You may refer to the steps which provide detailed information right from acquiring SSL certificates to configuring the server to running it [here](https://github.com/EnableX/One-to-One-Video-Chat-Sample-Web-Application/blob/master/README.md).  
+[Here is](https://developer.enablex.io/video/sample-code/source-code-for-1-to-1-video-call-application/) a list of sample application server programs in various programming languages (refer to the section Application Server & Client End Point Applications).   
+
+### 1.3. Demo Application Server  
+You may also utilize the Demo Application server provided by EnableX in order to try out Sample Applications in a hassle-free manner. All you are needed to do is to configure your application to point to the demo server using your project's credentials (APP_ID and APP_KEY).  
+* Demo Server URL: https://demo.enablex.io  
+* Pass your Credentials as Custom Header to HTTP Request as:
+  * x-app-id: Your Application ID
+  * x-app-key: Your Application Key  
+
+### 2.1. Program your client endpoint/android application using EnableX Client APIs  
+2.1.1. Download toolkit for Android SDK v1.8 [here](https://developer.enablex.io/video-api/client-api/android-toolkit/)  
+For more details on how to incorporate the SDK in your project, you may refer [here](https://developer.enablex.io/video-api/client-api/android-toolkit/#how-to)  
+
+2.1.2. Retrieve token from the application server (received from the server API as mentioned in step 1.1.3 above)
+A sample code snippet to retrieve the Token from the JSON response received by the server.  
+
+
+
+
 
