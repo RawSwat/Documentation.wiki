@@ -44,7 +44,7 @@ The create room request creates a database entry with a room-id on EnableX platf
 * **API Route:** https://api.enablex.io/video/v1/rooms  
 * **HTTP Request:** POST
 
-Request Example
+**Request Example**
 
 ![create room request](https://github.com/RawSwat/Documentation/blob/main/create_room_request.png)
   
@@ -52,7 +52,8 @@ Please note that you can change the "participants:1" if you wish to restrict the
  
 For more details on the Request JSON body payload(key/value pairs) [refer here](https://developer.enablex.io/video-api-v1-6/server-api/rooms-route/#create-room)
 
-Response JSON  
+**Response JSON**  
+
 ![create room response 1](https://github.com/RawSwat/Documentation/blob/main/create_room_response1.png)
 ![create room response 2](https://github.com/RawSwat/Documentation/blob/main/create_room_response_2.png)
 
@@ -63,7 +64,12 @@ Any user who wishes to join an RTC session hosted on EnableX platform must reque
 * **HTTP Request:** POST  
 
 **Request Example**  
+  
+![Create token request image](https://github.com/RawSwat/Documentation/blob/main/create%20token%20request%20%20(1).png)  
 
-![create token request](https://github.com/RawSwat/Documentation/blob/main/create%20token%20request%20.png)
-For more details on the Request JSON body payload(key/value pairs) [refer here](https://developer.enablex.io/video-api-v1-6/server-api/rooms-route/#create-token)
+For more details on the Request JSON body payload(key/value pairs) [refer here](https://developer.enablex.io/video-api-v1-6/server-api/rooms-route/#create-token)  
+
+**Response JSON**  
+
+ 
 
