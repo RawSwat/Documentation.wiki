@@ -23,11 +23,11 @@ Client APIs are called from the Android SDK that runs in the Android application
 You may now refer to the following detailed steps on how to program your Android application using the above two APIs namely Server RESTful APIs and Client APIs.
 
 ### 1.1.  Program application server using EnableX server APIs
-Before we proceed to the steps required to program the application server, please note the following API host URL which would be required to call Server REST APIs in each of the steps mentioned below.
-Sever API Host: https://api.enablex.io/video/
-Version Base URL: https://api.enablex.io/video/v1/
-(The version base URL comprises of server API host URL and version number where the version number// is liable to change after every major version release.)
-Rooms Route URL: https://api.enablex.io/video/v1/rooms
+Before we proceed to the steps required to program the application server, please note the following API host URL which would be required to call Server REST APIs in each of the steps mentioned below.  
+**Sever API Host:** https://api.enablex.io/video/  
+**Version Base URL:** https://api.enablex.io/video/v1/  
+(The version base URL comprises of server API host URL and version number where the version number// is liable to change after every major version release.)  
+**Rooms Route URL:** https://api.enablex.io/video/v1/rooms
 
 **1.1.a. API Authentication**  
 * Login to EnableX portal.
@@ -35,7 +35,7 @@ Rooms Route URL: https://api.enablex.io/video/v1/rooms
 * After creating project, you shall now receive access credentials via email namely Application ID (APP_ID) and Application key (APP_KEY)
 * Each API call is validated via an authentication header which uses Application ID/APP_ID as username and Application Key/APP_KEY as password.
 
-  ![authentication diagram](https://github.com/RawSwat/Documentation/blob/main/authentication.png)
+![authentication diagram](https://github.com/RawSwat/Documentation/blob/main/authentication.png)
 
 In the above example XXXXXX is a base64 encoded string of APP_ID:APP_KEY. 
 
@@ -51,5 +51,8 @@ Request Example
 Please note that you can change the "participants:1" if you wish to restrict the video call to one to one where you have one moderator and one participant. 
  
 For more details on the Request JSON body payload(key/value pairs) [refer here](https://developer.enablex.io/video-api-v1-6/server-api/rooms-route/#create-room)
+
+Response Example
+
 
 1.1.c. Create Token
