@@ -7,4 +7,4 @@ Building an Android application with embedded real-time communication (referred 
 
 In order to enable the Android application to establish RTC session hosted on EnableX platform, EnableX provides two sets of APIs as mentioned below.
 1. **Server API**  
-These are RESTful APIs called from the developer's application server to communicate with the EnableX server.These APIs are typically used for provisioning connection, requesting a token to start a session and for post-session report generation. The 
+These are RESTful APIs called from the developer's application server to communicate with the EnableX server.These APIs are typically used for provisioning connection, requesting a token to start a session and for post-session report generation. 
