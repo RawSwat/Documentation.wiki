@@ -40,8 +40,16 @@ Rooms Route URL: https://api.enablex.io/video/v1/rooms
 In the above example XXXXXX is a base64 encoded string of APP_ID:APP_KEY. 
 
 **1.1.b. Create Room**  
-The create room request creates a database entry with a room-id on EnableX platform which is required to carry out CRUD (create,read,update,delete) operations on the room.
-*** API Route:  ** https://api.enablex.io/video/v1/rooms
-*** HTTP Request:** POST
-You may refer to the sample request below
+The create room request creates a database entry with a room-id on EnableX platform which is required to carry out CRUD (create,read,update,delete) operations on the room.  
+* **API Route:** https://api.enablex.io/video/v1/rooms  
+* **HTTP Request:** POST
 
+Request Example
+
+![create room request](https://github.com/RawSwat/Documentation/blob/main/create_room_request.png)
+  
+Please note that you can change the "participants:1" if you wish to restrict the video call to one to one where you have one moderator and one participant. 
+ 
+For more details on the Request JSON body payload(key/value pairs) [refer here](https://developer.enablex.io/video-api-v1-6/server-api/rooms-route/#create-room)
+
+1.1.c. Create Token
