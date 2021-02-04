@@ -225,4 +225,6 @@ You can also refer to a sample Android application that utilizes EnableX Android
   **Callback Functions**:
   * `onRemoteStreamVideoMute()`: informing other participants that the user has muted the video.  
   * `onRemoteStreamVideoUnMute()`: informing other participants that the user has unmuted the video.  
-  * `onVideoEvent()`: informing the user whether the video is muted or unmuted.
+  * `onVideoEvent()`: informing the user whether the video is muted or unmuted.  
+
+  ![mute video snippet](https://github.com/RawSwat/Documentation/blob/main/mute%20video.png)
