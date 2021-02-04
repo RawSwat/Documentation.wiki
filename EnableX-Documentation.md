@@ -55,7 +55,11 @@ The following API host URLs are required to call Server REST APIs in each of the
 3. You receive an email with access credentials: Application ID (APP_ID) and Application key (APP_KEY).  
 Each API call is validated through an authentication header which uses Application ID/APP_ID as username and Application Key/APP_KEY as password.
 
-![authentication diagram](https://github.com/RawSwat/Documentation/blob/main/authentication.png)
+```
+POST https://api.enablex.io/video/v1/rooms/
+Authorization: Basic XXXXXX    
+Content-Type: application/json
+```
 
 In the above example, XXXXXX is a base64 encoded string of APP_ID:APP_KEY. 
 
@@ -64,35 +68,98 @@ The create room request creates a database entry with a room Id on the EnableX p
 * **API Route:** https://api.enablex.io/video/v1/rooms  
 * **HTTP Request:** POST
 
-**Request Example**
-
-![create room request](https://github.com/RawSwat/Documentation/blob/main/create_room_request.png)
-  
+**Request Example**  
+```
+{
+  "name": "Topic or Room Title",
+  "owner_ref": "xyz",
+  "settings": {
+    "description": "Descriptive text",
+    "mode": "group",
+    "scheduled": false,
+    "adhoc": false,
+    "duration": 30,
+    "moderators": "1",
+    "participants": "2",
+    "auto_recording": false,
+    "quality": "SD"
+  },
+  "sip": {
+    "enabled": false
+  },
+  "data": {
+    "custom_key": ""
+  }
+}  
+```
 To restrict the video call to one to one where you have one moderator and one participant, set "participants:1". 
  
 For more details on the Request JSON body payload(key/value pairs) [see Create Room](https://developer.enablex.io/video-api-v1-6/server-api/rooms-route/#create-room).
 
 **Response JSON**  
-
-![create room response 1](https://github.com/RawSwat/Documentation/blob/main/create_room_response1.png)
-![create room response 2](https://github.com/RawSwat/Documentation/blob/main/create_room_response_2.png)
-
-
+```
+{
+  "result": 0,
+  "room": {
+    "name": "Topic or Room Title",
+    "service_id": "XXXXXXXXXXXXXXXX",
+    "owner_ref": "xyz",
+    "settings": {
+      "description": "Descriptive text",
+      "mode": "group",
+      "scheduled": false,
+      "scheduled_time": "2021-08-25 11:11:11",
+      "adhoc": false,
+      "duration": 30,
+      "moderators": "1",
+      "participants": "2",
+      "auto_recording": false,
+      "active_talker": true,
+      "screen_share": true,
+      "canvas": false,
+      "knock": true,
+      "quality": "SD",
+      "billing_code": "XXXXXX",
+      "abwd": true,
+      "facex": false,
+      "max_active_talkers": 2
+    },
+    "data": {
+      "custom_key": ""
+    },
+    "configured_media_zone": "XX",
+    "created": "2020-08-24T14:46:42.108Z",
+    "isMediaServerAvailable": false,
+    "updated": "2020-08-24T14:46:42.108Z",
+    "room_id": "XXXXXXXXXXXXXXX",
+    "sip": {
+      "enabled": false
+    }
+  }
+}
+```
 **1.1.3. Create Token**  
 Any user who wishes to join an RTC session hosted on the EnableX platform must request a token specifying her role as either a moderator or a participant. The token is designed to expire if the user fails to join the session within 120 minutes of token creation however a token may be created 15 minutes ahead of the scheduled start time for scheduled meeting rooms.  
 * **API Route:** https://api.enablex.io/v1/rooms/{room-id}/tokens
 * **HTTP Request:** POST  
 
 **Request Example**  
-  
-![Create token request image](https://github.com/RawSwat/Documentation/blob/main/create%20token%20request%20%20(1).png)  
-
+```
+{
+  "name": "John Doe",
+  "role": "participant",
+  "user_ref": "XXXXX"
+}
+```  
 For more details on the Request JSON body payload(key/value pairs) [See Create Token](https://developer.enablex.io/video-api-v1-6/server-api/rooms-route/#create-token).  
 
 **Response JSON**  
-
-![create token response image](https://github.com/RawSwat/Documentation/blob/main/create%20token%20response%20(1).png)  
-
+```
+{
+  "result": 0,
+  "token": "string"
+}
+```
 > You may also utilize a number of other RESTful server APIs to be able to perform CRUD operations on the rooms, access call detail reports (CDR), or gain access to archived data by [using the Server API](https://developer.enablex.io/video-api-v1-6/server-api/).   
 
 ### 1.2. Sample Application Server Program  
@@ -112,9 +179,27 @@ For more information on how to incorporate the SDK in your project, [see Android
 
 **2.1.2. Retrieve the token from the Application server** (received from the server API as mentioned in step 1.1.3 above)  
 A sample code snippet to retrieve the Token from the JSON response received by the server:  
+```
+private void onGetTokenSuccess(String response) {
+        Log.e("responseToken", response);
 
-![get token from serve code snippet](https://github.com/RawSwat/Documentation/blob/main/get%20token%20from%20server.png)  
-
+        try {
+            JSONObject jsonObject = new JSONObject(response);
+            if (jsonObject.optString("result").equalsIgnoreCase("0")) {
+                token = jsonObject.optString("token");
+                Log.e("token", token);
+                Intent intent = new Intent(DashboardActivity.this, VideoConferenceActivity.class);
+                intent.putExtra("token", token);
+                intent.putExtra("name", name.getText().toString());
+                startActivity(intent);
+            } else {
+                Toast.makeText(this, jsonObject.optString("error"), Toast.LENGTH_SHORT).show();
+            }
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+    }
+```
 **2.1.3 Connect to the “Room” with the token** (received above in step 2.1.2)  
 * **Initialize Room**  
   Create a room object of `EnxRoom` Class by calling its Constructor.    
@@ -127,9 +212,10 @@ A sample code snippet to retrieve the Token from the JSON response received by t
 
   **Class:** `EnxRoom`  
   **Method:** `public void init( Context context )`  
-
-  ![init code snippet](https://github.com/RawSwat/Documentation/blob/main/initialize%20room%20code.png)  
-
+```
+EnxRoom room = new EnxRoom(EnxRoomObserver-Instance,EnxStreamObserver-Instance);
+room.init( activity-class-context );
+```
 * **Connect Room**  
   Once the room is initialized, connect to the room using `EnxRoom.connect()` method:  
 
@@ -148,17 +234,47 @@ A sample code snippet to retrieve the Token from the JSON response received by t
       * `battery_updates`: Boolean. Set to True to enable the auto-battery-update feature.  
       * `notify-video-resolution-change`: Boolean. Set to true to enable the video-resolution-change notification feature.  
 
-  ![connect to room code snippet](https://github.com/RawSwat/Documentation/blob/main/connect%20to%20room.png)
-    
-    The following **callback functions** would be called based on the success/failure of `connect()` method.  
-    
-    * `onRoomConnected()`: When the client endpoint is connected to the room.  
-    * `onRoomError()`: When the client endpoint fails to connect to the room.  
-    * `onUserConnected()`: Notifies all participants when a new user gets connected to the room.  
-    * `onActiveTalkerList()`: Gives a list of active talkers post onRoomConnected event. For more information, [see Active Talker List](https://developer.enablex.io/video-api-v1-6/client-api/android-toolkit/basic-functions/#active-talkers).   
+``` String token = "XXX":
+JSONObject roomInfo = {
+	"allow_recnnect": true,
+	"number_of_attempts": 3,
+	"timeout_interval": 10000,
+	"audio_only": true }
+JSONObject advancedOptions = { [
+		{	"id": " battery_updates",
+    			"enable": true,
+		},
+		{	"id": " notify-video-resolution-change",
+    			"enable": true,
+		}]
+}
 
-  ![callback_room_code](https://github.com/RawSwat/Documentation/blob/main/callback_room_connect.png)  
+EnxRoom room = new EnxRoom(this, this, this); // Initiates Room 
 
+room.connect(token, roomInfo, advanceOptions); // Connects with Re-Connection & Advance Options
+```  
+  The following **callback functions** would be called based on the success/failure of `connect()` method.  
+  * `onRoomConnected()`: When the client endpoint is connected to the room.  
+  * `onRoomError()`: When the client endpoint fails to connect to the room.  
+  * `onUserConnected()`: Notifies all participants when a new user gets connected to the room.  
+  * `onActiveTalkerList()`: Gives a list of active talkers post onRoomConnected event. For more information, [see Active Talker List](https://developer.enablex.io/video-api-v1-6/client-api/android-toolkit/basic-functions/#active-talkers).  
+```
+public void onRoomConnected(EnxRoom room, JSONObject roomMetaData) {
+ // Connected. 
+ //Callback received with room object and Room Meta JSON
+}
+public void onRoomError(JSONObject roomError) {
+ // Connection failed. Find error
+}
+public void onUserConnected(JSONObject userData) {
+ // Notification to all that a new user is connected. 
+ // userData json has user information
+}
+public void onActiveTalkerList(JSONObject userData) {
+ // List of Current Active Talkers in the Room 
+ // Received after onRoomConnected
+} 
+```  
 * **Join Room**  
   You can alternatively use **join room**, which handles all the complexities of initializing, connecting, and joining a room.  
 
@@ -174,9 +290,28 @@ A sample code snippet to retrieve the Token from the JSON response received by t
   The following **callback functions** are called based on the success/failure of `join()` method.  
   * `onRoomConnected()`: When client endpoint is connected to the room.  
   * `onRoomError()`: When client endpoint fails to connect to the room.  
+```
+JSONObject publishStreamInfo = {
+         video: true,
+         audio: true,
+         data: true,
+         attributes: { name: "XX" }
+}
+String token = "XXX";
+EnxRtc enxRtc = new EnxRtc(
+                  Current-Class-Context, 
+                  EnxRoomOberver-Instance, 
+                  EnxStreamObserver-Instance);
+EnxStream localStream = enxRtc.joinRoom(token, publishStreamInfo);
 
-  ![join room snippet](https://github.com/RawSwat/Documentation/blob/main/join%20room%20code%20(1).png)  
-
+public void onRoomConnected(EnxRoom room, JSONObject roomMetaData) {
+   // Connected. 
+   //Callback received with room object and Room Meta JSON
+}
+public void onRoomError(JSONObject roomError) {
+   // Connection failed. Find error
+}
+```
 **2.1.4. Publish stream after connecting/joining the room**  
   Publish the local stream into the room by calling `enxRoom.publish()` method.  
 
@@ -189,9 +324,23 @@ A sample code snippet to retrieve the Token from the JSON response received by t
 The following **callback functions** are called based on the success/failure of `publish()` method.
 * `onPublishedStream()`: Informs the publisher(user) that the stream has been published.  
 * `onStreamAdded()`: Informs the other participants in the room that a new stream has been added to the room.  
-
-![publish stream snippet](https://github.com/RawSwat/Documentation/blob/main/publish%20stream%20code.png)  
-
+```
+public void onRoomConnected(EnxRoom enxRoom, JSONObject jsonObject) {
+        //received when user connected with Enablex room
+        enxRooms = enxRoom;
+        if (enxRooms != null) {
+            enxRooms.publish(localStream);
+            enxRooms.setReconnectObserver(this);
+            enxRoom.setActiveTalkerViewObserver(this);
+        } }  
+public void onPublishedStream(EnxStream stream) {
+     // Your stream is published
+}
+public void onStreamAdded(EnxStream stream) {
+     // To tell others that a New Stream is added to the Room
+     // You may subscribe to the Stream
+}
+```
 **2.1.5. Subscribe to remote streams**  
 Subscribe to the media streams of each of the participants in a room individually to be able to receive them, by utilizing `EnxRoom.subscribe()` method. This method is called within onStreamAdded() which is invoked after the success of the publish() method as explained in step 2.1.4 above. 
 
@@ -203,18 +352,49 @@ Subscribe to the media streams of each of the participants in a room individuall
 
 The following **callback functions** are called based on the success/failure of `subscribe()` method.  
 * `onSubscribedStream()`: Informs the subscriber(participant) that the stream has been subscribed.  
-
-![subscribe stream snippet](https://github.com/RawSwat/Documentation/blob/main/subscribe%20stream.png)  
-
+```
+public void onStreamAdded(EnxStream enxStream) {
+        //received when a new stream added
+        if (enxStream != null) {
+            enxRooms.subscribe(enxStream);
+        }
+    }
+public void onSubscribedStream(EnxStream enxStream) {
+        //received when a remote stream subscribed successfully
+    }
+```
 **2.1.6. Listen for session events**  
 To enable your Android application to listen to any events occurring during the video/audio session, implement observer interfaces that have been defined in the EnableX client API as below:  
-
-![observer interfaces snippet](https://github.com/RawSwat/Documentation/blob/main/listener%20interfaces.png)  
-
+```
+public class VideoConferenceActivity extends AppCompatActivity
+        implements EnxRoomObserver, EnxStreamObserver, View.OnClickListener, EnxReconnectObserver, EnxActiveTalkerViewObserver {
+}
+```
 Implementing the observer interfaces provides access to various listener/callback methods waiting on a certain event as below: 
-
-![Listener methods snippet](https://github.com/RawSwat/Documentation/blob/main/listener%20methods.png)  
-
+```
+public void onUserConnected(JSONObject jsonObject) {
+        // received when a new remote participant joins the call
+    }
+public void onUserDisConnected(JSONObject jsonObject) {
+        // received when a  remote participant left the call
+        roomDisconnect();
+    }
+public void onPublishedStream(EnxStream enxStream) {
+        //received when audio video published successfully to the other remote users
+    }
+public void onUnPublishedStream(EnxStream enxStream) {
+        //received when audio video unpublished successfully to the other remote users
+    }
+public void onStreamAdded(EnxStream enxStream) {
+        //received when a new stream added
+        if (enxStream != null) {
+            enxRooms.subscribe(enxStream);
+        }
+    }
+public void onSubscribedStream(EnxStream enxStream) {
+        //received when a remote stream subscribed successfully
+    }
+```
 ### 2.2 Sample Android Application with EnableX Android toolkit/SDK  
 See [sample Android application that utilizes EnableX Android toolkit](https://github.com/EnableX/One-to-One-Video-Call-Webrtc-Application-Sample-for-Android). For more information, see the [README file](https://github.com/EnableX/One-to-One-Video-Call-Webrtc-Application-Sample-for-Android/blob/master/README.md).  
 
@@ -227,9 +407,10 @@ See [sample Android application that utilizes EnableX Android toolkit](https://g
   **Method**: `publish void setAudioOnlyMode(boolean AudioOnly)`  
 
   **Parameter**: Boolean. Set to True to enable audio-only calls. Otherwise, set to False.  
-
-  ![audio only mode](https://github.com/RawSwat/Documentation/blob/main/audio%20only%20code.png)  
-
+```
+room.setAudioOnlyMode(true);   // Switched to Audio-Only call
+room.setAudioOnlyMode(false);  // Switched back to Audio-Video call
+```
 * To enable the user to see the other participant's video without showing her own video, implement the mute-video functionality using `EnxStream.muteSelfVideo()` method:  
 
   **Class**: `EnxStream`  
@@ -241,5 +422,26 @@ See [sample Android application that utilizes EnableX Android toolkit](https://g
   * `onRemoteStreamVideoMute()`: Informs the other participants that the user has muted the video.  
   * `onRemoteStreamVideoUnMute()`: Informs the other participants that the user has unmuted the video.  
   * `onVideoEvent()`: Informs the user whether the video is muted or unmuted.  
-
-  ![mute video snippet](https://github.com/RawSwat/Documentation/blob/main/mute%20video.png)
+```
+public void onVideoEvent(JSONObject jsonObject) {
+//received when video mute/unmute happens
+try {
+       String message = jsonObject.getString("msg");
+       if (message.equalsIgnoreCase("Video On")) {
+           video.setImageResource(R.drawable.ic_videocam);
+           isVideoMuted = false;
+            } else if (message.equalsIgnoreCase("Video Off")) {
+                video.setImageResource(R.drawable.ic_videocam_off);
+                isVideoMuted = true;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+public void onRemoteStreamVideoMute(JSONObject jsonObject) {
+        //received when any remote stream mute video
+    }
+public void onRemoteStreamVideoUnMute(JSONObject jsonObject) {
+        //received when any remote stream unmute audio
+    }
+```
