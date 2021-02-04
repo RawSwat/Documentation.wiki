@@ -87,13 +87,26 @@ You may also utilize the Demo Application server provided by EnableX in order to
   * x-app-key: Your Application Key  
 
 ### 2.1. Program your client endpoint/android application using EnableX Client APIs  
-2.1.1. Download toolkit for Android SDK v1.8 [here](https://developer.enablex.io/video-api/client-api/android-toolkit/)  
+**2.1.1. Download toolkit for Android SDK v1.8** [here](https://developer.enablex.io/video-api/client-api/android-toolkit/)  
 For more details on how to incorporate the SDK in your project, you may refer [here](https://developer.enablex.io/video-api/client-api/android-toolkit/#how-to)  
 
-2.1.2. Retrieve token from the application server (received from the server API as mentioned in step 1.1.3 above)
+**2.1.2. Retrieve token from the application server** (received from the server API as mentioned in step 1.1.3 above)  
+
 A sample code snippet to retrieve the Token from the JSON response received by the server.  
 
-![get token code](https://github.com/RawSwat/Documentation/blob/main/get%20token%20client%20code.png)
+![get token from serve code snippet](https://github.com/RawSwat/Documentation/blob/main/get%20token%20from%20server.png)  
 
+**2.1.3 Connect to the “Room” with the token** (received above in step 2.1.2)  
+* **Initialize Room**  
+  Create a room object of `EnxRoom` Class by calling its Constructor.    
+
+  **Parameters required:**   
+    `EnxRoomObserver Instance`  
+    `EnxStreamObserver Instance`  
+
+  After instantiating `EnxRoom Class`, you need to call `EnxRoom.init()` method as shown below.  
+
+  **Class:** `EnxRoom`  
+  **Method:** `public void init( Context context )`
 
 
