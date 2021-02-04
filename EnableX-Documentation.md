@@ -7,9 +7,9 @@
 - [How can you integrate EnableX into your application](https://github.com/RawSwat/Documentation/wiki/Home/_edit#how-can-you-integrate-enablex-into-your-application)  
 - [How to incorporate anonymous video call or optional privacy mode feature in your application](https://github.com/RawSwat/Documentation/wiki#how-to-incorporate-anonymous-video-call-or-optional-privacy-mode-feature-in-your-application)  
 ## What is CPaaS
-CPaaS (Communication Platform as a Service) is a cloud-based platform that allows developers to add real-time communications features namely voice, video, and messaging to their applications without needing to build backend infrastructure and interfaces. 
+CPaaS (Communication Platform as a Service) is a cloud-based platform that allows developers to add real-time communications features: voice calling, video calling, and chatting to their applications without having to build backend infrastructure and interfaces. 
 ## Why CPaaS  
-Traditionally, we have seen RTC (real-time communication) taking place in dedicated RTC applications like Skype, Whatsapp, etc as it is costly to build and operate a communication stack, manage network infrastructure, and develop and maintain the framework.
+Traditionally, we have seen RTC (real-time communication) taking place in dedicated RTC applications such as Skype and Whatsapp, as it is costly to build and operate a communication stack, manage network infrastructure, and develop and maintain the framework.
 The time, efforts, and resources utilized in addressing the above requirements could be directed to meet an organization’s core business needs.  
 
 ## How Enablex Helps
@@ -41,7 +41,7 @@ Client APIs are called from the Android SDK that runs in the Android application
 
 <img src="https://github.com/RawSwat/Documentation/blob/main/client-API-arch.png" alt="EnableX client side architecture" width="900" height="500"/>
 
-Following are the detailed steps to program your Android application using the above two APIs namely Server APIs and Client APIs.
+Following are the steps to program your Android application using the Server APIs and Client APIs.
 
 ### 1.1.  Program application server using EnableX server APIs
 The following API host URLs are required to call Server REST APIs in each of the steps mentioned below.  
