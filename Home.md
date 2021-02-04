@@ -111,7 +111,8 @@ A sample code snippet to retrieve the Token from the JSON response received by t
 
   ![init code snippet](https://github.com/RawSwat/Documentation/blob/main/initialize%20room%20code.png)  
 
-* Once the room is initialized you can now **connect to the room** using `EnxRoom.connect()` method.  
+* **Connect Room**  
+  Once the room is initialized you can now connect to the room using `EnxRoom.connect()` method.  
 
   **Class:** `EnxRoom`  
   **Method:** `public void connect(String Token, JSONObject RoomInfo, JSONObject advanceOptions)`  
@@ -124,20 +125,43 @@ A sample code snippet to retrieve the Token from the JSON response received by t
         endpoint tries to reconnect to the EnableX server.  
       * `timeout_interval`: Numeric value in milliseconds defining the wait time before attempting to reconnect.  
       * `audio_only`: Boolean. Set to True if the user wants to join in anonymous mode/audio only mode.  
-    * `Advanced Options`:Optional. JSON object with an array of elements with keys - `id` and `enable`.  
+    * `Advanced Options`: Optional. JSON object with an array of elements with keys - `id` and `enable`.  
       * `battery_updates`: Boolean. Set to True to enable the auto-battery-update feature.  
       * `notify-video-resolution-change`: Boolean. Set to true to enable the video-resolution-change notification feature.  
 
   ![connect to room code snippet](https://github.com/RawSwat/Documentation/blob/main/connect%20to%20room.png)
     
-    The following **callback functions** would be called based on the success/failure of connect method.  
+    The following **callback functions** would be called based on the success/failure of connect() method.  
     
     * `onRoomConnected()`: when client endpoint is connected to the room.  
     * `onRoomError()`: when client endpoint fails to connect to the room.  
     * `onUserConnected()`: notifies all participants when a new user gets connected to the room.  
     * `onActiveTalkerList()`: gives a list of active talkers post onRoomConnected event. [Click here](https://developer.enablex.io/video-api-v1-6/client-api/android-toolkit/basic-functions/#active-talkers) for more details on the active talker list.   
 
+  ![callback_room_code](https://github.com/RawSwat/Documentation/blob/main/callback_room_connect.png)  
+
+* **Join Room**  
+  You may alternatively use **join room** which handles all the complexities of initializing, connecting and joining a room.  
+
+  **Class**: `EnxRtc`  
+  **Method**: `public EnxStream joinRoom(String Token, JSONObject publishStreamInfo)`  
+
+  **Parameters**:  
+  * `Token`: as received through the server API call above.  
+  * `publishStreamInfo`: Optional. Holds stream initialization meta information.  
+
+  **Returns**: local stream object `EnxStream`  
+
+  The following **callback functions** would be called based on the success/failure of join() method.  
+  * `onRoomConnected()`: when client endpoint is connected to the room.  
+  * `onRoomError()`: when client endpoint fails to connect to the room.  
+
   
+
+
+    
+
+ 
         
 
 
