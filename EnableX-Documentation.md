@@ -1,27 +1,28 @@
 # How to build an Android application using EnableX video API  
 
 ## Table Of Contents
+- [What is CPaaS](https://github.com/RawSwat/Documentation/wiki/EnableX-Documentation/_edit#what-is-cpaas)
 - [Why CPaaS](https://github.com/RawSwat/Documentation/wiki/Home/_edit#why-cpaas) 
 - [How Enablex Helps](https://github.com/RawSwat/Documentation/wiki/Home/_edit#how-enablex-helps)
 - [How can you integrate EnableX into your application](https://github.com/RawSwat/Documentation/wiki/Home/_edit#how-can-you-integrate-enablex-into-your-application)  
-- [How to incorporate anonymous video call or optional privacy mode feature in your application](https://github.com/RawSwat/Documentation/wiki#how-to-incorporate-anonymous-video-call-or-optional-privacy-mode-feature-in-your-application) 
-
+- [How to incorporate anonymous video call or optional privacy mode feature in your application](https://github.com/RawSwat/Documentation/wiki#how-to-incorporate-anonymous-video-call-or-optional-privacy-mode-feature-in-your-application)  
+## What is CPaaS
+CPaaS (Communication Platform as a Service) is a cloud-based platform that allows developers to add real-time communications features namely voice, video, and messaging to their own applications without needing to build backend infrastructure and interfaces. 
 ## Why CPaaS  
 Traditionally, we have seen RTC (real-time communication) taking place in dedicated RTC applications like Skype, Whatsapp, etc as it is costly to build and operate a communication stack, manage network infrastructure, and develop and maintain the framework.
 The time, efforts, and resources utilized in addressing the above requirements could be directed to meet an organization’s core business needs.  
 
 ## How Enablex Helps
-EnableX is a CpaaS (communication platform as a service) provider that provides:  
-* [Communication solutions](https://www.enablex.io/ucaas/): EnableX offers Communication solutions for video meetings (Online meetings, Training, and Technical support), virtual events (Webinars, Townhalls, and Broadcasting), online classrooms (1-to-1 Tuitions, Online courses, and Study groups).  
-* [Communication APIs](https://www.enablex.io/cpaas/): EnableX provides APIs that could be used to enable your application to conduct RTC sessions hosted on EnableX platform along with providing complete technical support.  
-* [Professional services for service providers](https://www.enablex.io/service-provider): EnableX also offers technical consultation or custom development and associated services for those who wish to build their own RTC platform or need help in the cloud-deployment.  
+EnableX is a CpaaS provider that provides:  
+* [Communication solutions](https://www.enablex.io/ucaas/): EnableX offers communication solutions for video meetings (Online meetings, Training, and Technical support), virtual events (Webinars, Townhalls, and Broadcasting), and online classrooms (1-to-1 Tuitions, Online courses, and Study groups).  
+* [Communication APIs](https://www.enablex.io/cpaas/): EnableX provides APIs to enable your application to conduct RTC sessions hosted on the EnableX platform along with complete technical support.  
+* [Professional services for service providers](https://www.enablex.io/service-provider): EnableX also offers technical consultation or custom development and associated services for those who choose to build their own RTC platform or need help in the cloud-deployment.  
 
 EnableX is constantly working on breakthrough technology to introduce new and exciting features such as AI-enabled video that is capable of analyzing facial expressions, various access-controlled features, video session streaming sessions, etc.  
 The customer only needs to pay as per usage for the above-mentioned services which makes it easier and pocket-friendly to enable RTC with advanced features in their applications.
 
-
 ## How can you integrate EnableX into your application
-Building an Android application with embedded RTC (Real-Time Communication) requires you to program two components:
+Building an Android application with embedded RTC requires you to program two components:
 * **An application server** that would run as a web service and communicate with the EnableX server through EnableX server APIs.
 * **A client application** that would run on client's endpoints and communicate with EnableX signaling server and media server through EnableX client APIs to facilitate RTC sessions, which are hosted on the EnableX platform.
 
