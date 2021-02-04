@@ -7,7 +7,7 @@
 - [How can you integrate EnableX into your application](https://github.com/RawSwat/Documentation/wiki/Home/_edit#how-can-you-integrate-enablex-into-your-application)  
 - [How to incorporate anonymous video call or optional privacy mode feature in your application](https://github.com/RawSwat/Documentation/wiki#how-to-incorporate-anonymous-video-call-or-optional-privacy-mode-feature-in-your-application)  
 ## What is CPaaS
-CPaaS (Communication Platform as a Service) is a cloud-based platform that allows developers to add real-time communications features namely voice, video, and messaging to their own applications without needing to build backend infrastructure and interfaces. 
+CPaaS (Communication Platform as a Service) is a cloud-based platform that allows developers to add real-time communications features namely voice, video, and messaging to their applications without needing to build backend infrastructure and interfaces. 
 ## Why CPaaS  
 Traditionally, we have seen RTC (real-time communication) taking place in dedicated RTC applications like Skype, Whatsapp, etc as it is costly to build and operate a communication stack, manage network infrastructure, and develop and maintain the framework.
 The time, efforts, and resources utilized in addressing the above requirements could be directed to meet an organization’s core business needs.  
@@ -24,7 +24,7 @@ The customer only needs to pay as per usage for the above-mentioned services whi
 ## How can you integrate EnableX into your application
 Building an Android application with embedded RTC requires you to program two components:
 * **An application server** that would run as a web service and communicate with the EnableX server through EnableX server APIs.
-* **A client application** that would run on client's endpoints and communicate with EnableX signaling server and media server through EnableX client APIs to facilitate RTC sessions, which are hosted on the EnableX platform.
+* **A client application** that would run on the client's endpoints and communicate with EnableX signaling server and media server through EnableX client APIs to facilitate RTC sessions, which are hosted on the EnableX platform.
 
 To enable the Android application to establish an RTC session hosted on the EnableX platform, EnableX provides two sets of APIs:
 ### 1. **Server API**  
@@ -161,7 +161,7 @@ For more details on the Request JSON body payload(key/value pairs) [See Create T
   "token": "string"
 }
 ```
-> You may also utilize a number of other RESTful server APIs to be able to perform CRUD operations on the rooms, access call detail reports (CDR), or gain access to archived data by [using the Server API](https://developer.enablex.io/video-api-v1-6/server-api/).   
+> You may also utilize several other RESTful server APIs to be able to perform CRUD operations on the rooms, access call detail reports (CDR), or gain access to archived data by [using the Server API](https://developer.enablex.io/video-api-v1-6/server-api/).   
 
 ### 1.2. Sample Application Server Program  
 For detailed instructions on configuring the server, acquiring SSL certificates, and building and running the server, [see the readme file](https://github.com/EnableX/One-to-One-Video-Chat-Sample-Web-Application/blob/master/README.md).  
@@ -224,14 +224,14 @@ room.init( activity-class-context );
   **Method:** `public void connect(String Token, JSONObject RoomInfo, JSONObject advanceOptions)`  
 
   **Parameters:**  
-    * `Token`: As received from the Server in steps above which allows access to the room.  
-    * `RoomInfo`: Optional. JSON object with reconnection options. JSON keys are as followed.  
+    * `Token`: As received from the Server in the steps above which allows access to the room.  
+    * `RoomInfo`: Optional. A JSON object with reconnection options. JSON keys are as followed.  
       * `allow_reconnect`: Boolean. Default: True. Set true to enable the auto-reconnect feature.  
       * `number_of_attempts`: Numeric. Default: 3. Min Value: 1, Max Value: Any (No Limit). Defines the maximum number of times the client 
         endpoint tries to reconnect to the EnableX server.  
       * `timeout_interval`: Numeric value in milliseconds defining the wait time before attempting to reconnect.  
       * `audio_only`: Boolean. Set to True to allow the user to join in anonymous mode/audio-only mode.  
-    * `Advanced Options`: Optional. JSON object with an array of elements with keys - `id` and `enable`.  
+    * `Advanced Options`: Optional. A JSON object with an array of elements with keys - `id` and `enable`.  
       * `battery_updates`: Boolean. Set to True to enable the auto-battery-update feature.  
       * `notify-video-resolution-change`: Boolean. Set to true to enable the video-resolution-change notification feature.  
 
@@ -288,9 +288,9 @@ public void onActiveTalkerList(JSONObject userData) {
 
   **Returns**: Local stream object `EnxStream`  
 
-  The following **callback functions** are called based on the success/failure of `join()` method.  
-  * `onRoomConnected()`: When client endpoint is connected to the room.  
-  * `onRoomError()`: When client endpoint fails to connect to the room.  
+  The following **callback functions** are called based on the success/failure of the `join()` method.  
+  * `onRoomConnected()`: When the client endpoint is connected to the room.  
+  * `onRoomError()`: When the client endpoint fails to connect to the room.  
 ```
 JSONObject publishStreamInfo = {
          video: true,
@@ -322,7 +322,7 @@ public void onRoomError(JSONObject roomError) {
   **Parameters**:
 * `localStream`: Initiated stream object         
 
-The following **callback functions** are called based on the success/failure of `publish()` method.
+The following **callback functions** are called based on the success/failure of the `publish()` method.
 * `onPublishedStream()`: Informs the publisher(user) that the stream has been published.  
 * `onStreamAdded()`: Informs the other participants in the room that a new stream has been added to the room.  
 ```
@@ -343,7 +343,7 @@ public void onStreamAdded(EnxStream stream) {
 }
 ```
 **2.1.5. Subscribe to remote streams**  
-Subscribe to the media streams of each of the participants in a room individually to be able to receive them, by utilizing `EnxRoom.subscribe()` method. This method is called within onStreamAdded() which is invoked after the success of the publish() method as explained in step 2.1.4 above. 
+Subscribe to the media streams of each of the participants in a room individually to be able to receive them, by utilizing the `EnxRoom.subscribe()` method. This method is called within onStreamAdded() which is invoked after the success of the publish() method as explained in step 2.1.4 above. 
 
 **Class**: `EnxRoom`  
 **Method**: `public void subscribe(EnxStream remoteStream)`  
@@ -351,7 +351,7 @@ Subscribe to the media streams of each of the participants in a room individuall
 **Parameters**:  
 * `remoteStream`: The stream object that needs to be subscribed.  
 
-The following **callback functions** are called based on the success/failure of `subscribe()` method.  
+The following **callback functions** are called based on the success/failure of the `subscribe()` method.  
 * `onSubscribedStream()`: Informs the subscriber(participant) that the stream has been subscribed.  
 ```
 public void onStreamAdded(EnxStream enxStream) {
