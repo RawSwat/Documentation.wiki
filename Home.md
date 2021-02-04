@@ -168,7 +168,24 @@ A sample code snippet to retrieve the Token from the JSON response received by t
 
 The following **callback functions** would be called based on the success/failure of `publish()` method.
 * `onPublishedStream()`: informing the publisher(user) that the stream has been published.  
-* `onStreamAdded()`: informing other participants in the room that a new stream has been added to the room.
+* `onStreamAdded()`: informing other participants in the room that a new stream has been added to the room.  
+
+![publish stream snippet](https://github.com/RawSwat/Documentation/blob/main/publish%20stream%20code.png)  
+
+**2.1.5. Subscribe to remote streams to be able to receive media streams of the other participant in the room**  
+You must subscribe to the media streams of each of the participants in a room individually to be able to receive them by utilizing EnxRoom.subscribe() method. This method is called within onStreamAdded() which is invoked after publish() method as explained in step 2.1.4 above. 
+
+**Class**: EnxRoom  
+**Method**: public void subscribe(EnxStream remoteStream)  
+
+**Parameters**:  
+* remoteStream: the stream object which needs to be subscribed.  
+
+The following **callback functions** would be called based on the success/failure of `subscribe()` method.  
+* onSubscribedStream(): informing the subscriber(participant) that the stream has been subscribed.  
+
+
+  
     
     
     
