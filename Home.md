@@ -187,7 +187,14 @@ The following **callback functions** would be called based on the success/failur
 ![subscribe stream snippet](https://github.com/RawSwat/Documentation/blob/main/subscribe%20stream.png)  
 
 **2.1.6. Listen for session events**  
-In order for your Android application to be able to listen to any events occurring during the video/audio session, it must implement observer interfaces that have been defined in the EnableX client API as shown below. 
+In order for your Android application to be able to listen to any events occurring during the video/audio session, it must implement observer interfaces that have been defined in the EnableX client API as shown below.  
+
+![observer interfaces snippet](https://github.com/RawSwat/Documentation/blob/main/listener%20interfaces.png)  
+
+This will provide access to various listener methods listening on a certain activity. 
+Following are a few such listener methods.  
+
+ 
   
     
     
