@@ -1,7 +1,8 @@
 # How to build an Android application using EnableX video API  
 
 ## Table Of Contents
-- [How can you integrate EnableX into your application](https://github.com/RawSwat/Documentation/wiki/Home/_edit#how-can-you-integrate-enablex-into-your-application)
+- [How can you integrate EnableX into your application](https://github.com/RawSwat/Documentation/wiki/Home/_edit#how-can-you-integrate-enablex-into-your-application)  
+- [How to incorporate anonymous video call or optional privacy mode feature in your application](https://github.com/RawSwat/Documentation/wiki#how-to-incorporate-anonymous-video-call-or-optional-privacy-mode-feature-in-your-application)
 
 
 ## How can you integrate EnableX into your application
