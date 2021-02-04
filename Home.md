@@ -100,7 +100,7 @@ A sample code snippet to retrieve the Token from the JSON response received by t
 * **Initialize Room**  
   Create a room object of `EnxRoom` Class by calling its Constructor.    
 
-  **Parameters required:**   
+  **Parameters:**   
     `EnxRoomObserver Instance`  
     `EnxStreamObserver Instance`  
 
@@ -113,27 +113,32 @@ A sample code snippet to retrieve the Token from the JSON response received by t
 
 * Once the room is initialized you can now **connect to the room** using `EnxRoom.connect()` method.  
 
-**Class:** `EnxRoom`  
-**Method:**  
-`public void connect(String Token, JSONObject RoomInfo, JSONObject advanceOptions)`  
+  **Class:** `EnxRoom`  
+  **Method:** `public void connect(String Token, JSONObject RoomInfo, JSONObject advanceOptions)`  
 
-**Parameters:**  
-  * `Token`: As received from the Server in steps above which allows access to the room.  
-  * `RoomInfo`: Optional. JSON object with reconnection options. JSON keys are as followed.  
-    * `allow_reconnect`: Boolean. Default: True. Set true to enable auto-reconnect feature.  
-    * `number_of_attempts`: Numeric. Default: 3. Min Value: 1, Max Value: Any (No Limit). Defines the maximum number of times client 
-      endpoint tries to reconnect to the EnableX server.  
-    * `timeout_interval`: Numeric value in milliseconds defining the wait time before attempting to reconnect.  
-    * `audio_only`: Boolean. Set to True if the user wants to join in anonymous mode/audio only mode.  
-  * `Advanced Options`:Optional. JSON object with an array of elements with keys - `id` and `enable`.  
-    * `battery_updates`: Boolean. Set to True to enable the auto-battery-update feature.  
-    * `notify-video-resolution-change`: Boolean. Set to true to enable the video-resolution-change notification feature.
+  **Parameters:**  
+    * `Token`: As received from the Server in steps above which allows access to the room.  
+    * `RoomInfo`: Optional. JSON object with reconnection options. JSON keys are as followed.  
+      * `allow_reconnect`: Boolean. Default: True. Set true to enable auto-reconnect feature.  
+      * `number_of_attempts`: Numeric. Default: 3. Min Value: 1, Max Value: Any (No Limit). Defines the maximum number of times the client 
+        endpoint tries to reconnect to the EnableX server.  
+      * `timeout_interval`: Numeric value in milliseconds defining the wait time before attempting to reconnect.  
+      * `audio_only`: Boolean. Set to True if the user wants to join in anonymous mode/audio only mode.  
+    * `Advanced Options`:Optional. JSON object with an array of elements with keys - `id` and `enable`.  
+      * `battery_updates`: Boolean. Set to True to enable the auto-battery-update feature.  
+      * `notify-video-resolution-change`: Boolean. Set to true to enable the video-resolution-change notification feature.  
+
+  ![connect to room code snippet](https://github.com/RawSwat/Documentation/blob/main/connect%20to%20room.png)
     
-  The following **callback functions** would be called based on the success/failure of connect method.  
-    * `onRoomConnected`: when client endpoint is connected to the room.  
-    * `onRoomError`: when client endpoint fails to connect to the room.  
-    * `onUserConnected`: notifies all participants when a new user gets connected to the room.  
-    * `onActiveTalkerList`: gives a list of active talkers post onRoomConnected event.For more details on the active talker list, [refer here](https://developer.enablex.io/video-api-v1-6/client-api/android-toolkit/basic-functions/#active-talkers)
+    The following **callback functions** would be called based on the success/failure of connect method.  
+    
+    * `onRoomConnected()`: when client endpoint is connected to the room.  
+    * `onRoomError()`: when client endpoint fails to connect to the room.  
+    * `onUserConnected()`: notifies all participants when a new user gets connected to the room.  
+    * `onActiveTalkerList()`: gives a list of active talkers post onRoomConnected event. [Click here](https://developer.enablex.io/video-api-v1-6/client-api/android-toolkit/basic-functions/#active-talkers) for more details on the active talker list.   
+
+  
+        
 
 
 
