@@ -91,7 +91,6 @@ You may also utilize the Demo Application server provided by EnableX in order to
 For more details on how to incorporate the SDK in your project, you may refer [here](https://developer.enablex.io/video-api/client-api/android-toolkit/#how-to)  
 
 **2.1.2. Retrieve token from the application server** (received from the server API as mentioned in step 1.1.3 above)  
-
 A sample code snippet to retrieve the Token from the JSON response received by the server.  
 
 ![get token from serve code snippet](https://github.com/RawSwat/Documentation/blob/main/get%20token%20from%20server.png)  
@@ -131,7 +130,7 @@ A sample code snippet to retrieve the Token from the JSON response received by t
 
   ![connect to room code snippet](https://github.com/RawSwat/Documentation/blob/main/connect%20to%20room.png)
     
-    The following **callback functions** would be called based on the success/failure of connect() method.  
+    The following **callback functions** would be called based on the success/failure of `connect()` method.  
     
     * `onRoomConnected()`: when client endpoint is connected to the room.  
     * `onRoomError()`: when client endpoint fails to connect to the room.  
@@ -152,13 +151,26 @@ A sample code snippet to retrieve the Token from the JSON response received by t
 
   **Returns**: local stream object `EnxStream`  
 
-  The following **callback functions** would be called based on the success/failure of join() method.  
+  The following **callback functions** would be called based on the success/failure of `join()` method.  
   * `onRoomConnected()`: when client endpoint is connected to the room.  
   * `onRoomError()`: when client endpoint fails to connect to the room.  
 
-  
+  ![join room snippet](https://github.com/RawSwat/Documentation/blob/main/join%20room%20code%20(1).png)  
 
+**2.1.4. Publish stream after connecting/joining the room**  
+  You can publish the local stream into the room by calling `enxRoom.publish()` method.  
 
+  **Class**: `EnxRoom`  
+  **Method**: `public void publish(EnxStream localStream)`  
+
+  **Parameters**:
+* `localStream`: initiated stream object         
+
+The following **callback functions** would be called based on the success/failure of `publish()` method.
+* `onPublishedStream()`: informing the publisher(user) that the stream has been published.  
+* `onStreamAdded()`: informing other participants in the room that a new stream has been added to the room.
+    
+    
     
 
  
