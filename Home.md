@@ -1,4 +1,8 @@
-# How to build an Android application using EnableX video API
+# How to build an Android application using EnableX video API  
+
+## Table Of Contents
+- [How can you integrate EnableX into your application](https://github.com/RawSwat/Documentation/wiki/Home/_edit#how-can-you-integrate-enablex-into-your-application)
+
 
 ## How can you integrate EnableX into your application
 Building an Android application with embedded real-time communication (referred to as RTC henceforth) requires you to program two components:
@@ -191,19 +195,20 @@ In order for your Android application to be able to listen to any events occurri
 
 ![observer interfaces snippet](https://github.com/RawSwat/Documentation/blob/main/listener%20interfaces.png)  
 
-This will provide access to various listener methods listening on a certain activity. 
+This will provide access to various listener/callback methods waiting on a certain event. 
 Following are a few such listener methods.  
 
- 
-  
-    
-    
-    
+![Listener methods snippet](https://github.com/RawSwat/Documentation/blob/main/listener%20methods.png)  
 
- 
-        
+### 2.2 Sample Android Application with EnableX Android toolkit/SDK  
+You can also refer to a sample Android application that utilizes EnableX Android toolkit [here](https://github.com/EnableX/One-to-One-Video-Call-Webrtc-Application-Sample-for-Android). It is recommended to go through the [README file](https://github.com/EnableX/One-to-One-Video-Call-Webrtc-Application-Sample-for-Android/blob/master/README.md) for better understanding.  
 
+## How to incorporate anonymous video call feature in your application  
+* If you wish to provide an "audio-only" call option then you can set the audio_only = True in the RoomInfo parameter to connect() method as mentioned in "Connect Room" section in step 2.1.3 which would enable the user to make/receive audio-only calls.  
 
+* You can also also utilize EnxRoom.setAudioOnlyMode() method to be able to change to audio-only calls instead of restricting the connect() method.   
 
+Class: EnxRoom  
+Method: publish void setAudioOnlyMode(boolean AudioOnly)  
 
-
+Parameter: Boolean. True to enable audio-only calls else False.
