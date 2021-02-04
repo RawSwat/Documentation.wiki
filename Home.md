@@ -203,12 +203,26 @@ Following are a few such listener methods.
 ### 2.2 Sample Android Application with EnableX Android toolkit/SDK  
 You can also refer to a sample Android application that utilizes EnableX Android toolkit [here](https://github.com/EnableX/One-to-One-Video-Call-Webrtc-Application-Sample-for-Android). It is recommended to go through the [README file](https://github.com/EnableX/One-to-One-Video-Call-Webrtc-Application-Sample-for-Android/blob/master/README.md) for better understanding.  
 
-## How to incorporate anonymous video call feature in your application  
-* If you wish to provide an "audio-only" call option then you can set the audio_only = True in the RoomInfo parameter to connect() method as mentioned in "Connect Room" section in step 2.1.3 which would enable the user to make/receive audio-only calls.  
+## How to incorporate anonymous video call or optional privacy mode feature in your application  
+* If you wish to provide an "audio-only" call option then you can set the `audio_only = True` in the RoomInfo parameter to `connect()` method as mentioned in the "Connect Room" section in step 2.1.3 which would enable the user to make/receive audio-only calls.  
 
-* You can also also utilize EnxRoom.setAudioOnlyMode() method to be able to change to audio-only calls instead of restricting the connect() method.   
+* You can also utilize `EnxRoom.setAudioOnlyMode()` method to be able to change to audio-only calls instead of restricting the `connect()` method. This also allows you to toggle between audio-only and audio-video calls.   
 
-Class: EnxRoom  
-Method: publish void setAudioOnlyMode(boolean AudioOnly)  
+  **Class**: `EnxRoom`  
+  **Method**: `publish void setAudioOnlyMode(boolean AudioOnly)`  
 
-Parameter: Boolean. True to enable audio-only calls else False.
+  **Parameter**: Boolean. True to enable audio-only calls else False.  
+
+  ![audio only mode](https://github.com/RawSwat/Documentation/blob/main/audio%20only%20code.png)  
+
+* If the user wishes to be able to see other participant's video without showing his/her own video then he/she may simply choose to mute the video using `EnxStream.muteSelfVideo()` method.  
+
+  **Class**: `EnxStream`  
+  **Methods**: `public void muteSelfVideo( boolean )`  
+
+  **Parameters**: Boolean. True to mute and False to unmute  
+
+  **Callback Functions**:
+  * `onRemoteStreamVideoMute()`: informing other participants that the user has muted the video.  
+  * `onRemoteStreamVideoUnMute()`: informing other participants that the user has unmuted the video.  
+  * `onVideoEvent()`: informing the user whether the video is muted or unmuted.
