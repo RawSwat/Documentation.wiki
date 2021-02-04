@@ -172,19 +172,22 @@ The following **callback functions** would be called based on the success/failur
 
 ![publish stream snippet](https://github.com/RawSwat/Documentation/blob/main/publish%20stream%20code.png)  
 
-**2.1.5. Subscribe to remote streams to be able to receive media streams of the other participant in the room**  
-You must subscribe to the media streams of each of the participants in a room individually to be able to receive them by utilizing EnxRoom.subscribe() method. This method is called within onStreamAdded() which is invoked after publish() method as explained in step 2.1.4 above. 
+**2.1.5. Subscribe to remote streams**  
+You must subscribe to the media streams of each of the participants in a room individually to be able to receive them by utilizing `EnxRoom.subscribe()` method. This method is called within onStreamAdded() which is invoked after publish() method as explained in step 2.1.4 above. 
 
-**Class**: EnxRoom  
-**Method**: public void subscribe(EnxStream remoteStream)  
+**Class**: `EnxRoom`  
+**Method**: `public void subscribe(EnxStream remoteStream)`  
 
 **Parameters**:  
-* remoteStream: the stream object which needs to be subscribed.  
+* `remoteStream`: the stream object which needs to be subscribed.  
 
 The following **callback functions** would be called based on the success/failure of `subscribe()` method.  
-* onSubscribedStream(): informing the subscriber(participant) that the stream has been subscribed.  
+* `onSubscribedStream()`: informing the subscriber(participant) that the stream has been subscribed.  
 
+![subscribe stream snippet](https://github.com/RawSwat/Documentation/blob/main/subscribe%20stream.png)  
 
+**2.1.6. Listen for session events**  
+In order for your Android application to be able to listen to any events occurring during the video/audio session, it must implement observer interfaces that have been defined in the EnableX client API as shown below. 
   
     
     
