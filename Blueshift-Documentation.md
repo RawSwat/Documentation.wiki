@@ -46,14 +46,22 @@ public class Solution{
      }
 }
 ```
-### isAns
-`isAns(String str)`
+### isAns Method
+`isAns(String str)`  
 The `isAns` method finds out whether a String is a palindrome or not. A palindrome is a word, phrase, or sequence that reads the same backward as forward.
 
 ### Parameters
 
-| Name &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | Type &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | Description |
-|:--------------|:-------------|:-------------|
-| str       | String     | Accepts any sequence of words, characters, or numbers including whitespace.  The whitespace would also be counted as a character while deciding the palindrome. |
+| Name  | Type  | Description |
+|:------|:------|:------------|
+| str       | String     | Accepts any sequence of words, characters, or numbers including whitespace. The whitespace would also be counted as a character while deciding the palindrome. |
+
+### Return Type
+
+| Type | Description |
+|:-----|:------------|
+| Boolean | Returns true, if the passed string is a palindrome else returns false.  
+
+## How I relate to the Blueshift values
 
 
