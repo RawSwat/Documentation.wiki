@@ -62,6 +62,18 @@ The `isAns` method finds out whether a String is a palindrome or not. A palindro
 |:-----|:------------|
 | Boolean | Returns true, if the passed string is a palindrome else returns false.  
 
-## How I relate to the Blueshift values
+## How I relate to the Blueshift values  
+
+Blueshift values answer a very common interview question that we all might have faced at one point or the other and if not in an interview then we might have asked ourselves at some point in life: **Where do you see yourself in 5/10 years?**
+However, the question that needs to be addressed before the former one is: **How well acquainted are you with yourself?** Don't plans keep changing because life in itself is a journey of discovery and self-exploration, about knowing your potential and limits, about finding true love in terms of work too. Life is about - keep trying, keep pushing, keep looking till you find out where you belong.
+Hence, the aim is to keep becoming a better version, about **MORPHing** into a better individual who fails, learns, and grows.
+
+I am glad to notice that Blueshift understands that a company can grow only as far as its people can grow. So far I have been a creative individual who doesn’t shy away from learning and trying new things and failure is the first stepping stone of learning. I would be happy to work in an organization that promotes learning without fearing failure.  
+
+With enough emphasis on personal growth, it is also extremely important to be able to achieve organizational goals where one might be sometimes required to step down from “me” but focus on the collective good that is tied to the company success which in turn depends on its customer success.
+A lot of our extremely capable friends fail to strike the right balance between personal growth and team success and success comes not to those who are very good at their work but to those who can strike a balance, and act wisely.
+On a personal note, I was a co-founder of a start-up as well as an employee in IT for a good number of years and I can see things from both perspectives.  
+I might not have created exemplary pieces of work (also because I strive for perfection :grinning: ) but I sure carry a healthy attitude towards my work and colleagues.
+
 
 
